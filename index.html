@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080e1a">
+  <title>Mohamed Navith H. — Data Science Portfolio</title>
+  <meta name="description" content="Mohamed Navith H. — Data science student at Amrita, Coimbatore. Explore Field Shift, a NASA Space Apps Global Nominee, and projects in machine learning, agentic AI and blockchain forensics.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mohamed Navith H. — Data Science Portfolio">
+  <meta property="og:description" content="Data science student at Amrita, Coimbatore. Projects in applied machine learning, agentic AI, geospatial data, and blockchain forensics.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" href="assets/fonts/anton.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/mono.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/img/navith-b612.webp" as="image">
+  <script>
+    const layout = new URLSearchParams(location.search).get("look");
+    if (["studio", "cover"].includes(layout)) document.documentElement.dataset.look = layout;
+    if (location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("skip-intro");
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/hero.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="intro-cover" aria-hidden="true"><img src="assets/mark.svg" width="76" height="40" alt=""></div>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mail" viewBox="0 0 24 24"><rect width="20" height="15" x="2" y="4.5" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.35 11.35 0 0 0-3.59 22.12c.57.1.77-.25.77-.55v-2.12c-3.15.69-3.81-1.34-3.81-1.34-.52-1.31-1.26-1.66-1.26-1.66-1.03-.71.08-.7.08-.7 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.66 1.24 3.31.95.1-.74.4-1.24.72-1.52-2.51-.29-5.16-1.26-5.16-5.61 0-1.24.44-2.25 1.17-3.04-.12-.29-.5-1.45.11-3.01 0 0 .96-.31 3.12 1.16a10.8 10.8 0 0 1 5.68 0c2.17-1.47 3.12-1.16 3.12-1.16.62 1.56.23 2.72.12 3.01.73.79 1.16 1.8 1.16 3.04 0 4.36-2.66 5.32-5.18 5.6.41.36.77 1.05.77 2.11v3.12c0 .3.2.65.78.55A11.35 11.35 0 0 0 12 .9Z"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 1.5h18A1.5 1.5 0 0 1 22.5 3v18a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 21V3A1.5 1.5 0 0 1 3 1.5ZM5 9v10h3V9Zm1.5-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6Zm4 5v10h3v-5.1c0-2.9 3.6-3.1 3.6 0V19H20v-6.2c0-4.8-4.7-4.9-6.5-2.6V9Z" fill-rule="evenodd"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  </svg>
+  <header>
+    <div class="progress" aria-hidden="true"></div>
+    <div class="wrap bar">
+      <a class="brand" href="#main" aria-label="Mohamed Navith H. home"><img src="assets/mark.svg" alt="" width="76" height="40"></a>
+      <nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#hackathons">Hackathons</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <a class="button ghost resume" href="assets/Mohamed_Navith_H_Resume.pdf" download data-cursor="Save"><svg aria-hidden="true"><use href="#download"/></svg>Résumé</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="name">
+      <div class="wash" aria-hidden="true"><div class="light"></div><div class="trails"></div></div>
+      <div class="wrap hero-grid">
+        <div class="lead">
+          <p class="label identity"><i class="slashes" aria-hidden="true"></i>Data Science Student</p>
+          <h1 id="name" aria-label="Mohamed Navith H."><span><b>Mohamed</b></span> <span><b class="surname">Navith H.</b></span></h1>
+          <div class="intro">
+            <p class="description">I build tools that make complex data easier to act on — from crop planning with satellite data to tracing transactions across blockchains.</p>
+            <div class="actions">
+              <a class="button primary" href="#work"><svg aria-hidden="true"><use href="#grid"/></svg>Explore work</a>
+              <a class="button ghost" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg>Get in touch</a>
+            </div>
+          </div>
+        </div>
+        <figure class="portrait">
+          <div class="sun" aria-hidden="true"><em></em><i></i><b></b></div>
+          <div class="model">
+            <img src="assets/img/navith-b612.webp" width="1000" height="1210" fetchpriority="high" alt="Mohamed Navith H. in a blue shirt">
+          </div>
+        </figure>
+        <div class="flare" aria-hidden="true"></div>
+        <svg class="autograph" viewBox="0 0 270 120" aria-hidden="true">
+          <g transform="rotate(-10 135 60)" stroke-width="3.1" stroke="#fbfdff" fill="none">
+            <path pathLength="1" d="M6 68Q34 29 58 11Q68 4 63 20L31 88Q30 90 38 70L59 20Q63 10 65 21C69 45 61 109 74 93Q80 86 108 25Q118 4 120 10Q122 14 110 35"/>
+            <path pathLength="1" d="M80 71Q107 45 102 55Q90 57 87 74Q86 85 104 59Q95 91 121 58Q112 91 135 56Q136 67 151 55Q135 85 166 53M154 45L158 41M184 24Q146 94 174 67L203 29Q210 15 202 24L174 76Q201 47 193 65Q189 79 222 57M149 56Q198 45 251 43"/>
+            <path pathLength="1" d="M29 101Q148 80 253 82Q276 83 240 87Q184 92 136 103"/>
+          </g>
+        </svg>
+        <div class="hero-foot">
+          <div class="socials"></div>
+          <a href="#work" class="cue"><i></i>Scroll to explore</a>
+          <div class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Coimbatore, India <time id="clock"></time></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap block" id="work" aria-labelledby="work-heading">
+      <div class="heading"><h2 id="work-heading">Projects<span>.</span></h2>
+        <div class="filters" role="group" aria-label="Filter projects"></div>
+      </div>
+      <div class="projects"></div>
+    </section>
+    <div class="paper"><section class="wrap block" id="hackathons" aria-labelledby="events-heading">
+      <h2 id="events-heading">Hackathons <span>&amp;</span><br> achievements</h2>
+      <div class="numbers">
+        <p><b>Top <span data-count="10">10</span>%</b>NASA Space Apps Global Nominee</p>
+        <p><b><span data-count="22000">22,000</span>+</b>NASA Space Apps submissions</p>
+        <p><b data-count="928">928</b>Genesis participants</p>
+        <p><b data-count="232">232</b>Genesis teams</p>
+        <p><b><span data-count="0.98">0.98</span>+</b>Amazon ML leaderboard score</p>
+      </div>
+      <div class="ceremony">
+        <a class="photo" href="assets/img/presentation.webp" data-cursor="View" aria-label="View the full certificate presentation photo">
+          <img loading="lazy" width="1536" height="1024" src="assets/img/presentation.webp" alt="Mohamed Navith receiving a certificate at the IIC Excellence Awards">
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="photo" href="assets/img/medal.webp" data-cursor="View" aria-label="View the full medal presentation photo">
+          <img loading="lazy" width="1536" height="1024" src="assets/img/medal.webp" alt="Mohamed Navith receiving a medal at Amrita">
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+      <div class="events"></div>
+    </section>
+    </div>
+    <section class="wrap block" id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About me<span>.</span></h2>
+      <div class="bio-grid">
+        <div>
+          <p class="bio"></p>
+          <p class="origin">Virudhunagar, Tamil Nadu · Based in Coimbatore, India</p>
+          <h3>Education</h3><p id="status"></p><p id="education"></p>
+          <h3>Certifications</h3><ul id="certifications"></ul>
+        </div>
+        <figure class="stage"><img loading="lazy" width="1380" height="1035" src="assets/img/stage.webp" alt="Mohamed Navith receiving recognition on stage"></figure>
+      </div>
+      <div class="bio-grid council">
+        <figure><a class="photo" href="assets/img/council.webp" data-cursor="View" aria-label="View the full council photograph">
+          <img loading="lazy" width="1536" height="1024" src="assets/img/council.webp" alt="Group photograph at the IIC Excellence Awards at Amrita Vishwa Vidyapeetham">
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a></figure>
+        <div><h3>Leadership</h3><a class="inline" href="https://www.amrita.edu/campus/coimbatore/iic/">Institution's Innovation Council (IIC), Amrita Vishwa Vidyapeetham</a><ul id="leadership"></ul></div>
+      </div>
+      <div class="skill-head"><h3>Skills</h3><button id="pause" aria-pressed="false" type="button">Pause ticker</button></div>
+      <div class="ticker" aria-hidden="true"><div></div></div>
+      <div class="skills"></div>
+    </section>
+    <section class="wrap block" id="team" aria-labelledby="team-heading">
+      <h2 id="team-heading">Team <span>Kernels</span></h2>
+      <div class="team-grid">
+        <div><p class="bio">We built Field Shift and Smith AI together and presented our crypto-forensics work at Anokha'26.</p><ul class="people"></ul></div>
+        <figure><img loading="lazy" src="assets/img/kernels-at-anokha.webp" width="960" height="1280" alt="Team Kernels presenting the Crypto Forensics Framework at Anokha ’26"></figure>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="wrap">
+      <div class="contact-row"><h2>Get in touch<span>.</span></h2><a class="button primary" id="email" href="mailto:mohamednavithh@gmail.com" data-cursor="Email">mohamednavithh@gmail.com <svg aria-hidden="true"><use href="#mail"/></svg></a></div>
+      <details class="kural">
+        <summary><span lang="ta">தெய்வத்தான் ஆகா தெனினும் முயற்சிதன்<br>மெய்வருத்தக் கூலி தரும்.</span><span class="translation-label">English translation</span></summary>
+        <p>Even when fate stands in the way, sincere effort brings its own reward.</p>
+      </details>
+      <a class="verse-link" lang="ta" href="https://www.thirukkural.net/en/kural/kural-0619.html">திருக்குறள் 619</a>
+      <div class="bottom"><a href="#main">Back to top</a><a href="#team">Team Kernels</a><div class="socials"></div></div>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-label="Full photograph" data-lenis-prevent>
+    <form method="dialog"><button type="submit" aria-label="Close photograph" autofocus>×</button></form>
+    <img alt="">
+  </dialog>
+  <div class="cursor" aria-hidden="true"><i></i><span></span></div>
+</body>
+</html>

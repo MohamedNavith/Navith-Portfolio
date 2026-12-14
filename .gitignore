@@ -1,0 +1,16 @@
+# OS / Explorer metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs / temporary files
+*.log
+*.tmp
+__pycache__/
+node_modules/

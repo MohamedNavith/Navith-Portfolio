@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="edge" x1="0" y1=".5" x2="1" y2=".5">
+      <stop stop-color="#e4bd89" stop-opacity=".09"/>
+      <stop offset=".4" stop-color="#e4bd89" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ffbb7b" stop-opacity=".48"/>
+    </linearGradient>
+    <path id="line" d="M-250 914C178 426 328 1050 763 655S1135 401 1312 342S1547 91 1872 114" stroke="url(#edge)" stroke-width=".85"/>
+    <g id="band"><use href="#line" transform="translate(0 0) rotate(0 870 500)"/>
+<use href="#line" transform="translate(-5 11) rotate(-0.28 870 500)"/>
+<use href="#line" transform="translate(-10 22) rotate(-0.56 870 500)"/>
+<use href="#line" transform="translate(-15 33) rotate(-0.8400000000000001 870 500)"/>
+<use href="#line" transform="translate(-20 44) rotate(-1.12 870 500)"/>
+<use href="#line" transform="translate(-25 55) rotate(-1.4000000000000001 870 500)"/>
+<use href="#line" transform="translate(-30 66) rotate(-1.6800000000000002 870 500)"/>
+<use href="#line" transform="translate(-35 77) rotate(-1.9600000000000002 870 500)"/>
+<use href="#line" transform="translate(-40 88) rotate(-2.24 870 500)"/>
+<use href="#line" transform="translate(-45 99) rotate(-2.5200000000000005 870 500)"/>
+<use href="#line" transform="translate(-50 110) rotate(-2.8000000000000003 870 500)"/>
+<use href="#line" transform="translate(-55 121) rotate(-3.08 870 500)"/>
+<use href="#line" transform="translate(-60 132) rotate(-3.3600000000000003 870 500)"/>
+<use href="#line" transform="translate(-65 143) rotate(-3.6400000000000006 870 500)"/>
+<use href="#line" transform="translate(-70 154) rotate(-3.9200000000000004 870 500)"/>
+<use href="#line" transform="translate(-75 165) rotate(-4.2 870 500)"/></g>
+  </defs>
+  <use href="#band" opacity=".58"/>
+  <use href="#band" transform="translate(0 80) rotate(-6 500 420)" opacity=".3"/>
+  <use href="#band" transform="translate(1540 730) rotate(180)" opacity=".4"/>
+</svg>
