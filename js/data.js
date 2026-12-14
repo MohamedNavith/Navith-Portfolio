@@ -226,7 +226,6 @@ const portfolio = {
         "Python",
         "Streamlit"
       ],
-      "builtBy": "Built by Mohamed Navith H.",
       "links": [
         [
           "GitHub",
@@ -359,7 +358,6 @@ const portfolio = {
         "Supabase",
         "Gemini API"
       ],
-      "builtBy": "Built by Mohamed Navith H.",
       "links": [
         [
           "Open Stylix",
@@ -379,7 +377,6 @@ const portfolio = {
         "Jetpack Compose",
         "ARCore"
       ],
-      "builtBy": "Built by Mohamed Navith H.",
       "links": []
     },
     {

@@ -331,9 +331,19 @@ details[open] > :is(.project-copy, .event-body, .study p, .kural p) { animation:
 @keyframes tick { to { transform: translateX(-50%); } }
 .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 24px; }
 
+.team-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; }
+.team-lead-note { max-width: 38ch; color: var(--text-dim); font-size: clamp(.98rem, 1.15vw, 1.12rem); line-height: 1.5; padding-bottom: 8px; }
+.team-quote { margin: 0; }
+.team-quote p { font: 500 clamp(1.2rem, 1.85vw, 1.95rem)/1.38 var(--display); letter-spacing: -.025em; color: var(--text); }
+.team-quote span { color: var(--accent-a); }
+.team-quote cite { display: block; margin-top: 10px; font: 500 .78rem/1.4 var(--mono); font-style: normal; text-transform: uppercase; letter-spacing: .12em; color: var(--text-dim); }
 .team-grid figure img { aspect-ratio: 1.15; object-position: center 54%; }
-.team-note { color: var(--text-dim); margin-top: 14px; font-size: .96rem; max-width: 52ch; }
-.team-caption { color: var(--text-dim); margin-top: 14px; font: 400 .82rem/1.55 var(--mono); }
+.team-wins { list-style: none; margin: 28px 0 0; padding: 22px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.team-wins li { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.win-event { font: 500 .74rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--text-dim); }
+.team-wins strong { font: 600 clamp(.95rem, 1.15vw, 1.12rem)/1.25 var(--display); color: var(--text); }
+.win-project { font: 500 .86rem/1.35 var(--display); color: var(--accent-a); }
+.team-caption { color: var(--text-dim); margin-top: 14px; font: 500 .78rem/1.55 var(--mono); text-transform: uppercase; letter-spacing: .08em; }
 .people { list-style: none; margin-top: 26px; padding: 0; }
 .people li { margin: 0; border-top: 1px solid var(--line); }
 .people li:last-child { border-bottom: 1px solid var(--line); }
@@ -525,6 +535,7 @@ html:has(#viewer[open]) { overflow: hidden; }
   .event-row { grid-template-columns: 1fr; gap: 8px; padding-block: 20px; padding-right: 50px; }
   .result { font-size: .82rem; }
   .bio-grid, .team-grid { grid-template-columns: 1fr; gap: 28px; margin-top: 34px; }
+  .team-wins { grid-template-columns: 1fr; gap: 14px; }
   .council figure { order: 2; }
   .stage img { aspect-ratio: 1.42; }
   .skills { gap: 24px; }

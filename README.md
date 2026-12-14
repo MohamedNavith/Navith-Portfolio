@@ -74,9 +74,7 @@ Beyond coursework and research, I serve as a **Hackathon Coordinator**, **Studen
 
 ## Projects & Research
 
-> Every project below is a **Team Kernels** build by **Rohith Kumar S. S., Nithish Raajan N. K., and Mohamed Navith H.** together — except *SupeRR Selector Season 2*, *Stylix*, and *Measure AR*.
-
-### Featured & Team Kernels Builds
+### Team Kernels Builds
 
 | Project | Domain | Summary & Highlights | Stack | Built By | Link |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -97,13 +95,13 @@ Beyond coursework and research, I serve as a **Hackathon Coordinator**, **Studen
 | **LoRa Sensor Network** | Networks | Wide-area low-power campus LoRa radio sensor network reporting to a gateway; earned strong recognition at the university. | LoRa, LoRaWAN, Embedded | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | — |
 | **Canteen Tracker** *(In progress)* | Mobile | Cross-platform university canteen ordering and live queue-tracking app from one codebase to streamline ordering and cut wait times. | Flutter, Supabase | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | — |
 
-### Individual Builds
+### Additional Projects
 
-| Project | Domain | Summary | Stack | Built By | Link |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **SupeRR Selector Season 2** | Sports Analytics | **Rajasthan Royals Hackathon (Round 1)**. Analyzed 867 T20 matches (~201k deliveries, 2022–2026) to rank high-pressure batters and bowlers via a Streamlit dashboard. | Python, Streamlit | Mohamed Navith H. | [GitHub](https://github.com/MohamedNavith/Rajasthan-Royals-Hackathon) |
-| **Stylix** | Agentic AI | Agentic wardrobe assistant cataloging clothing via Gemini Vision, planning outfits around weather and calendar events, and tracking laundry across web, Android, and Telegram. | React, FastAPI, Supabase, Gemini API | Mohamed Navith H. | [Open Stylix](https://stylix-ai-outfit-suggestor.vercel.app) |
-| **Measure AR** | Augmented Reality | Fully on-device Android AR measurement app with 3D volume scanning, edge snapping, and gyro level (zero internet permission). | Kotlin, Jetpack Compose, ARCore | Mohamed Navith H. | — |
+| Project | Domain | Summary | Stack | Link |
+| :--- | :--- | :--- | :--- | :--- |
+| **SupeRR Selector Season 2** | Sports Analytics | **Rajasthan Royals Hackathon (Round 1)**. Analyzed 867 T20 matches (~201k deliveries, 2022–2026) to rank high-pressure batters and bowlers via a Streamlit dashboard. | Python, Streamlit | [GitHub](https://github.com/MohamedNavith/Rajasthan-Royals-Hackathon) |
+| **Stylix** | Agentic AI | Agentic wardrobe assistant cataloging clothing via Gemini Vision, planning outfits around weather and calendar events, and tracking laundry across web, Android, and Telegram. | React, FastAPI, Supabase, Gemini API | [Open Stylix](https://stylix-ai-outfit-suggestor.vercel.app) |
+| **Measure AR** | Augmented Reality | Fully on-device Android AR measurement app with 3D volume scanning, edge snapping, and gyro level (zero internet permission). | Kotlin, Jetpack Compose, ARCore | — |
 
 ---
 
@@ -121,12 +119,14 @@ Beyond coursework and research, I serve as a **Hackathon Coordinator**, **Studen
 
 ### Team Kernels
 
-> *We're a team, always. No assigned roles. We build and do everything together.*
+*Three of us, no fixed roles — Rohith, Nithish and Navith, building together.*
+
+> *“We're a team, always. No assigned roles. We build and do **everything together**.”* — Team Kernels
 
 <div align="center">
   <img src="assets/img/kernels-at-anokha.webp" alt="Team Kernels presenting Crypto-Currency Forensics at Anokha '26" width="420" />
   <br />
-  <sub><b>Three of us, no fixed roles.</b> Every Team Kernels project on this site was built by all three of us, together — Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H.</sub>
+  <sub>Anokha 2026 tech fair · Crypto Forensics Framework</sub>
 </div>
 
 * [Rohith Kumar S. S.](https://rohith-kumar-ss.github.io/) · [Nithish Raajan N. K.](https://www.linkedin.com/in/nithish-raajan-n-k-949a97373/) · [Mohamed Navith H.](https://www.linkedin.com/in/mohamed-navith-bb20892bb/)
