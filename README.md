@@ -27,15 +27,10 @@ Beyond coursework and research, I serve as a **Hackathon Coordinator**, **Studen
 <div align="center">
 <table>
   <tr>
-    <td align="center" width="50%">
+    <td align="center" colspan="2">
       <img src="assets/img/fields.webp" alt="Aerial satellite farmland imagery featured in Field Shift" width="100%" />
       <br />
       <sub><b>Field Shift</b> — NASA International Space Apps Challenge 2026 Global Nominee (Top 10% of 22,000+ submissions)</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/img/kernels-at-anokha.webp" alt="Team Kernels presenting Crypto-Currency Forensics at Anokha '26" width="66%" />
-      <br />
-      <sub><b>Team Kernels at Anokha '26</b> — Presenting the Open-Source Crypto Forensics Framework</sub>
     </td>
   </tr>
   <tr>
@@ -120,6 +115,13 @@ Beyond coursework and research, I serve as a **Hackathon Coordinator**, **Studen
 * **Innovation Ambassador (Advanced Level)** — Ministry of Education's Innovation Cell
 
 ### Team Kernels Collaborators
+
+<div align="center">
+  <img src="assets/img/kernels-at-anokha.webp" alt="Team Kernels presenting Crypto-Currency Forensics at Anokha '26" width="420" />
+  <br />
+  <sub><b>Team Kernels at Anokha '26</b> — Presenting the Open-Source Crypto Forensics Framework</sub>
+</div>
+
 * [Rohith Kumar S. S.](https://rohith-kumar-ss.github.io/) · [Nithish Raajan N. K.](https://www.linkedin.com/in/nithish-raajan-n-k-949a97373/) · [Mohamed Navith H.](https://www.linkedin.com/in/mohamed-navith-bb20892bb/)
 
 ---
