@@ -55,7 +55,7 @@ Beyond coursework and research, I serve as a **Hackathon Coordinator**, **Studen
 | Achievement | Impact |
 | :--- | :--- |
 | **NASA Space Apps Challenge 2026** | **Global Nominee** (Top 10% among 2,128 nominees out of **22,000+** submissions) |
-| **TSM Technova 2026** | **Grand Finalist** — National AI Innovation Challenge (*Smith AI*) |
+| **TSM Technova 2026** | **Grand Finale** — National AI Innovation Challenge (*Smith AI*: PaperSmith & ModelSmith) |
 | **Amazon ML Challenge 2026** | Leaderboard score improved from `0.587` to **`0.98+`** (*Business Entity Resolution*) |
 | **Genesis '26 (Amrita IIC)** | Coordinated and engineered portal & directory for **928 participants** across **232 teams** |
 | **Innovation Mela (NASSCOM thinQbator)** | **Top 30 teams** — Mentored on societal-impact ideas |
@@ -74,35 +74,40 @@ Beyond coursework and research, I serve as a **Hackathon Coordinator**, **Studen
 
 ## Projects & Research
 
-### Featured & Hackathon Builds
+> Every project below is a **Team Kernels** build by **Rohith Kumar S. S., Nithish Raajan N. K., and Mohamed Navith H.** together — except *SupeRR Selector Season 2*, *Stylix*, and *Measure AR*.
 
-| Project | Domain | Summary & Recognition | Stack | Link |
-| :--- | :--- | :--- | :--- | :--- |
-| **Field Shift** | Geospatial Data | **NASA Space Apps Global Nominee (Top 10%)**. Compares crop rotations across 3 pilot regions in India and the US using 30 years of NASA weather, satellite greenness, soil, and water data (49 automated tests). | Python, TypeScript/React, MapLibre, FAO-56 | [Live](https://rohith-kumar-ss.github.io/field-shift/) · [Nominees](https://www.spaceappschallenge.org/2026/awards/global-nominees/) |
-| **SAHYOG** | Blockchain Forensics | Traces funds from suspect wallets across transaction graphs, assembling risk scores, service-provider attribution, and evidence into forensic reports. | Python, Neo4j | — |
-| **Crypto Forensic Wallet Explorer** | Graph Analytics | Open-source Bitcoin transaction graph framework that propagates illicit-wallet risk with a classifier on top. Appreciated by industry CEOs at Anokha '26. | Python, Neo4j, Machine Learning | — |
-| **Smith AI** | Agentic AI | **TSM Technova 2026 Grand Finalist**. *ModelSmith* trains & security-scans image classifiers from a prompt; *PaperSmith* drafts sourced research papers traceable to material. | Python, FastAPI, PyTorch, CLIP, React, Groq, Neo4j | [PaperSmith](https://rohith-kumar-ss.github.io/papersmith/) |
-| **Anumati Setu & Nidhi Kavach** | Digital Governance | **SIH 2026** prototypes (SIH26262 & SIH26265) for AICTE approval workflows with escalation ladders and signed, hash-chained security-deposit/FDR audits. | FastAPI, SQLAlchemy, Ed25519 | [Anumati Setu](https://rohith-kumar-ss.github.io/anumati-setu/) · [Nidhi Kavach](https://rohith-kumar-ss.github.io/nidhi-kavach/) |
-| **Amazon ML Challenge 2026** | Machine Learning | Matched real-world businesses across noisy US, India, and France datasets using a 4-pass candidate blocker and calibrated gradient-boosted classifier (**`0.98+`** score). | Python, Scikit-learn, RapidFuzz, Pandas | [GitHub](https://github.com/MohamedNavith/Amazon-ML-Challenge) |
-| **SupeRR Selector Season 2** | Sports Analytics | **Rajasthan Royals Hackathon (Round 1)**. Analyzed 867 T20 matches (~201k deliveries, 2022–2026) to rank high-pressure batters and bowlers via a Streamlit dashboard. | Python, Streamlit | [GitHub](https://github.com/MohamedNavith/Rajasthan-Royals-Hackathon) |
+### Featured & Team Kernels Builds
 
-### Institutional, AI & Systems Projects
+| Project | Domain | Summary & Highlights | Stack | Built By | Link |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Field Shift** | Geospatial Data | **NASA Space Apps Global Nominee (Top 10%)**. Compares crop rotations across 3 pilot regions in India and the US using 30 years of NASA weather, satellite greenness, soil, and water data (49 automated tests). | Python, TypeScript/React, MapLibre, FAO-56 | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | [Live](https://rohith-kumar-ss.github.io/field-shift/) · [Nominees](https://www.spaceappschallenge.org/2026/awards/global-nominees/) |
+| **Smith AI** | Agentic AI | **Grand Finale, TSM Technova 2026**. Two products sharing one trust engine where every sentence and model decision can be traced (*PaperSmith* + *ModelSmith*). | Python, FastAPI, React, PyTorch, CLIP, Groq | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | [PaperSmith](https://rohith-kumar-ss.github.io/papersmith/) |
+| **PaperSmith AI** | Agentic AI | Chat workspace with a live paper beside it: extracts claims from slides, PDFs, spreadsheets, and notes, verifies every sentence against sources, exports LaTeX & Word, and connects 71,000+ Indian institutions. | FastAPI, React, Groq, DeBERTa NLI, Supabase, Neo4j | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | [Open PaperSmith](https://rohith-kumar-ss.github.io/papersmith/) |
+| **ModelSmith** | Agents | Six agents (Planner, Scout across 17 open libraries, Curator, Trainer, Diagnostician, Sentinel) forge a security-scanned image classifier from a single sentence, with a separate Inference Engine. | Python, FastAPI, PyTorch, CLIP, React | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | — |
+| **Accuracy or Appearance? — Gaussian CRF** | Computer Vision | Depth-aware Gaussian CRF for feed-forward 3-D reconstruction (VGGT): **52% smoother surfaces** on all 13 ETH3D scenes at 2.4% relative depth cost, **~14%** lower depth error fusing overlapping views, plus *G-CRF Studio*. | PyTorch, VGGT, DUSt3R, NumPy, FastAPI, WebGL | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | — |
+| **SAHYOG** | Blockchain Forensics | Traces funds from suspect wallets across transaction graphs, assembling risk scores, service-provider attribution, and evidence into forensic reports. | Python, Neo4j | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | — |
+| **Crypto Forensics** | Graph Analytics | Open-source Neo4j Bitcoin transaction graph framework shown at **Anokha 2026** (special recognition from industry leaders); marks illicit wallets and propagates risk with a classifier on top. | Python, Neo4j, Machine Learning | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | — |
+| **Anumati Setu & Nidhi Kavach** | Digital Governance | **SIH 2026** prototypes (SIH26262 & SIH26265) for AICTE approval workflows with escalation ladders and signed, hash-chained security-deposit/FDR audits. | FastAPI, SQLAlchemy, Ed25519 | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | [Anumati Setu](https://rohith-kumar-ss.github.io/anumati-setu/) · [Nidhi Kavach](https://rohith-kumar-ss.github.io/nidhi-kavach/) |
+| **Amazon ML Challenge 2026** | Machine Learning | Matched real-world businesses across noisy US, India, and France datasets using a 4-pass candidate blocker and calibrated gradient-boosted classifier (**`0.98+`** score). | Python, Scikit-learn, RapidFuzz, Pandas | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | [GitHub](https://github.com/MohamedNavith/Amazon-ML-Challenge) |
+| **Genesis'26 Portal** | Event Platform | Control room for a 20-hour Hackathon and 24-hour Ideathon: 4-review judge scoring with override, 4-5-3 Design Thinking sheets, timed locking assessments, 3-2-1 inauguration stage, 277-check E2E test run. | JavaScript, Node.js, Supabase, PostgreSQL, GitHub Pages | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | [Open Portal](https://avv-iic.github.io/Genesis-2026/management_portal/) |
+| **Ideathon Directory** | Event Platform | Public directory for all **232 teams** / **928 participants** with search by team, member, or roll number and live Final / Rejected status from Supabase. | HTML, CSS, JavaScript, Supabase | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | [Browse Teams](https://avv-iic.github.io/Genesis-2026/directory/) |
+| **GYAN — Amrita Innovation Repository** | Innovation Platform | Maps 225 Amrita Coimbatore ideas, innovations, and startups across TRL 1–8 via an interactive dot galaxy and Sankey stream, plus SOLVE problem statements, GYAN LMS, idea submission, R&D Cell registration, and Genesis '26 analytics. | JavaScript, D3.js, GSAP, Supabase | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | [Open GYAN](https://gyan.cb.amrita.edu/) |
+| **IIC Amrita Website** *(Under construction)* | Web Platform | Official web portal for **Institution's Innovation Council (IIC 9.0)** at Amrita Coimbatore — live preview outlining flagship events, startups & pre-incubation, IPR & mentoring, and the IIC 9.0 calendar. | HTML, CSS, SVG | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | [Preview](https://iic.cb.amrita.edu/) |
+| **RICE** | Research Intelligence | Multi-institution knowledge graphs for papers, patents, and collaborators using Louvain community detection, PageRank, and NAAC/NIRF reporting. | Python, FastAPI, Neo4j/GDS | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | — |
+| **LoRa Sensor Network** | Networks | Wide-area low-power campus LoRa radio sensor network reporting to a gateway; earned strong recognition at the university. | LoRa, LoRaWAN, Embedded | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | — |
+| **Canteen Tracker** *(In progress)* | Mobile | Cross-platform university canteen ordering and live queue-tracking app from one codebase to streamline ordering and cut wait times. | Flutter, Supabase | Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H. | — |
 
-| Project | Domain | Summary | Stack | Link |
-| :--- | :--- | :--- | :--- | :--- |
-| **Genesis'26 Portal & Ideathon Directory** | Event Platform | Built the live judging control room, 4-round scoring workflow, and public status directory for **928 participants / 232 teams** (verified with a 277-check E2E run). | JavaScript, Node.js, Supabase, PostgreSQL, GitHub Pages | [Portal](https://avv-iic.github.io/Genesis-2026/management_portal/) · [Directory](https://avv-iic.github.io/Genesis-2026/directory/) |
-| **GYAN — Amrita Innovation Repository** | Innovation Platform | Maps 225 Amrita Coimbatore ideas, innovations, and startups across TRL 1–8 via an interactive dot galaxy and Sankey stream, plus SOLVE problem statements, GYAN LMS, idea submission, R&D Cell registration, and Genesis '26 analytics. | JavaScript, D3.js, GSAP, Supabase | [Open GYAN](https://gyan.cb.amrita.edu/) |
-| **IIC Amrita Website** *(Under construction)* | Web Platform | Official web portal for **Institution's Innovation Council (IIC 9.0)** at Amrita Coimbatore — live preview outlining flagship events, startups & pre-incubation, IPR & mentoring, and the IIC 9.0 calendar. | HTML, CSS, SVG | [Preview](https://iic.cb.amrita.edu/) |
-| **RICE** | Research Intelligence | Multi-institution knowledge graphs for papers, patents, and collaborators using Louvain community detection, PageRank, and NAAC/NIRF reporting. | Python, FastAPI, Neo4j/GDS | — |
-| **Stylix** | Agentic AI | Agentic wardrobe assistant cataloging clothing via Gemini Vision, planning outfits around weather and calendar events, and tracking laundry across web, Android, and Telegram. | React, FastAPI, Supabase, Gemini API | [Open Stylix](https://stylix-ai-outfit-suggestor.vercel.app) |
-| **A Gaussian CRF for Feed-Forward 3-D Reconstruction** | Computer Vision | Research project refining VGGT 3D point clouds with a Gaussian CRF (**52% smoother surfaces** at a 2.4% relative depth-accuracy cost) alongside *G-CRF Studio*. | PyTorch, VGGT, DUSt3R | — |
-| **Measure AR** | Augmented Reality | Fully on-device Android AR measurement app with 3D volume scanning, edge snapping, and gyro level (zero internet permission). | Kotlin, Jetpack Compose, ARCore | — |
-| **LoRa-Based Long-Range WAN Sensor Network** | Embedded Systems | Range, reliability, and coverage evaluation of a low-power long-distance LoRaWAN IoT sensor network. | LoRa, LoRaWAN, Embedded | — |
-| **University Canteen Tracking App** *(In progress)* | Mobile Development | Cross-platform campus canteen ordering and queue-tracking application to reduce wait times. | Flutter, Supabase | — |
+### Individual Builds
+
+| Project | Domain | Summary | Stack | Built By | Link |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **SupeRR Selector Season 2** | Sports Analytics | **Rajasthan Royals Hackathon (Round 1)**. Analyzed 867 T20 matches (~201k deliveries, 2022–2026) to rank high-pressure batters and bowlers via a Streamlit dashboard. | Python, Streamlit | Mohamed Navith H. | [GitHub](https://github.com/MohamedNavith/Rajasthan-Royals-Hackathon) |
+| **Stylix** | Agentic AI | Agentic wardrobe assistant cataloging clothing via Gemini Vision, planning outfits around weather and calendar events, and tracking laundry across web, Android, and Telegram. | React, FastAPI, Supabase, Gemini API | Mohamed Navith H. | [Open Stylix](https://stylix-ai-outfit-suggestor.vercel.app) |
+| **Measure AR** | Augmented Reality | Fully on-device Android AR measurement app with 3D volume scanning, edge snapping, and gyro level (zero internet permission). | Kotlin, Jetpack Compose, ARCore | Mohamed Navith H. | — |
 
 ---
 
-## Leadership & Community
+## Leadership & Team Kernels
 
 <div align="center">
   <img src="assets/img/council.webp" alt="Institution's Innovation Council Student Council at Amrita Vishwa Vidyapeetham" width="85%" />
@@ -114,12 +119,14 @@ Beyond coursework and research, I serve as a **Hackathon Coordinator**, **Studen
 * **Student Council Core Member & R&D Cell Member** — Amrita IIC *(11/2025 – Present)*
 * **Innovation Ambassador (Advanced Level)** — Ministry of Education's Innovation Cell
 
-### Team Kernels Collaborators
+### Team Kernels
+
+> *We're a team, always. No assigned roles. We build and do everything together.*
 
 <div align="center">
   <img src="assets/img/kernels-at-anokha.webp" alt="Team Kernels presenting Crypto-Currency Forensics at Anokha '26" width="420" />
   <br />
-  <sub><b>Team Kernels at Anokha '26</b> — Presenting the Open-Source Crypto Forensics Framework</sub>
+  <sub><b>Three of us, no fixed roles.</b> Every Team Kernels project on this site was built by all three of us, together — Rohith Kumar S. S., Nithish Raajan N. K. & Mohamed Navith H.</sub>
 </div>
 
 * [Rohith Kumar S. S.](https://rohith-kumar-ss.github.io/) · [Nithish Raajan N. K.](https://www.linkedin.com/in/nithish-raajan-n-k-949a97373/) · [Mohamed Navith H.](https://www.linkedin.com/in/mohamed-navith-bb20892bb/)

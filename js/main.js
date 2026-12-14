@@ -35,10 +35,13 @@
     network: 'M5 8v8m3-10 8 0m3 2v8M8 18h8M7 8l10 8M7 16l10-8 M2 6a3 3 0 1 0 6 0 3 3 0 1 0-6 0M16 6a3 3 0 1 0 6 0 3 3 0 1 0-6 0M2 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0M16 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
     wallet: 'M20 9V7H5a2 2 0 0 1 0-4h13v4M3 5v14q0 2 2 2h15v-5m2-5h-6a2.5 2.5 0 0 0 0 5h6zM17 13.5h.1',
     layers: 'm2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+    file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5',
+    cpu: 'M9 9h6v6H9zM4 9h2M4 15h2M18 9h2M18 15h2M9 4v2M15 4v2M9 18v2M15 18v2M6 6h12v12H6z',
     building: 'M2 9h20L12 2zM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20',
     merge: 'M3 5h3c6 0 6 7 10 7h5M3 19h3c6 0 6-7 10-7m1-4 4 4-4 4',
     ball: 'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M4 18 18 4M6 20 20 6',
     portal: 'M2 4h20v16H2zM2 9h20M8 9v11M5 6.5h.5',
+    users: 'M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M8.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM20 8v6M23 11h-6',
     compass: 'M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm3.6 6.4-2.2 5-5 2.2 2.2-5z',
     globe: 'M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2ZM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z',
     book: 'M12 6C9 3 5 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-2-10 2v15',
@@ -96,9 +99,9 @@
 
   const categories = {
     'All': projects.map(project => project.id),
-    'AI & ML': ['smith-ai', 'amazon', 'superr', 'stylix', 'gaussian-crf'],
+    'AI & ML': ['smith-ai', 'papersmith', 'modelsmith', 'amazon', 'superr', 'stylix', 'gaussian-crf'],
     'Data & graphs': ['field-shift', 'sahyog', 'wallet-explorer', 'gyan', 'rice'],
-    'Apps & systems': ['sih', 'genesis', 'iic-website', 'measure-ar', 'lora', 'canteen']
+    'Apps & systems': ['sih', 'genesis', 'ideathon-directory', 'iic-website', 'measure-ar', 'lora', 'canteen']
   };
 
   $('.filters').innerHTML = Object.keys(categories).map((label, index) =>
@@ -121,6 +124,12 @@
     const subCopy = (!project.bannerTag && project.tag)
       ? `<p class="project-sub">${esc(project.tag)}</p>`
       : '';
+    const highlightsList = (project.highlights && project.highlights.length)
+      ? `<ul class="highlights">${project.highlights.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`
+      : '';
+    const creditLine = project.builtBy
+      ? `<p class="project-credit">${esc(project.builtBy)}</p>`
+      : '';
     return `<details class="project" id="${esc(project.id)}">
       <summary>
         ${heroImg}
@@ -133,7 +142,9 @@
       <div class="project-copy">
         ${subCopy}
         <p>${esc(project.description)}</p>
+        ${highlightsList}
         <div class="tags">${tags(project.stack)}</div>
+        ${creditLine}
         ${studyContent}
         <div class="links">${links(project)}</div>
       </div>

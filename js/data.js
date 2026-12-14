@@ -29,13 +29,14 @@ const portfolio = {
       "bannerTag": "NASA Space Apps 2026 · Global Nominee · Top 10%",
       "featuredImage": "assets/img/fields.webp",
       "icon": "sprout",
-      "description": "Rotation Scenario Explorer — NASA Space Apps Challenge 2026, Coimbatore Zonal. Global Nominee 2026, NASA International Space Apps Challenge; Top 10% among 2,128 nominees out of 22,000+ submissions. Decision-support tool comparing a farmer's current crop rotation against alternatives using 30 years of NASA weather, satellite greenness, soil and water data across 3 pilot regions in the USA and India; fully static site, 49 automated tests. Built with Rohith Kumar S. S. and Nithish Raajan N. K., with guidance from Ramaguru Radhakrishnan.",
+      "description": "Rotation Scenario Explorer — NASA Space Apps Challenge 2026, Coimbatore Zonal. Global Nominee 2026, NASA International Space Apps Challenge; Top 10% among 2,128 nominees out of 22,000+ submissions. Decision-support tool comparing a farmer's current crop rotation against alternatives using 30 years of NASA weather, satellite greenness, soil and water data across 3 pilot regions in the USA and India; fully static site, 49 automated tests. Built with guidance from Ramaguru Radhakrishnan.",
       "stack": [
         "Python",
         "TypeScript/React",
         "MapLibre",
         "FAO-56"
       ],
+      "builtBy": "Built by Rohith Kumar S. S., Nithish Raajan N. K. and Mohamed Navith H.",
       "links": [
         [
           "Explore Field Shift",
@@ -67,44 +68,107 @@ const portfolio = {
         "Neo4j",
         "Transaction graphs"
       ],
+      "builtBy": "Built by Rohith Kumar S. S., Nithish Raajan N. K. and Mohamed Navith H.",
       "links": []
     },
     {
       "id": "wallet-explorer",
-      "name": "Crypto Forensic Wallet Explorer",
+      "name": "Crypto Forensics",
       "category": "Graph analytics",
-      "tag": "Bitcoin transactions",
+      "tag": "Following illicit money through the Bitcoin graph",
       "icon": "wallet",
-      "description": "Open-source framework turning Bitcoin transactions into a graph; marks a wallet illicit and propagates risk across linked addresses with a classifier on top. Presented at Anokha'26 — received special appreciation from industry CEOs.",
+      "description": "An open-source framework that turns Bitcoin transactions into a graph and follows the money. We showed it at the Anokha 2026 tech fair, where it earned special recognition from industry leaders.",
+      "highlights": [
+        "Sender-to-receiver graph of early Bitcoin transactions in Neo4j",
+        "Mark a wallet as illicit and watch the risk spread to linked addresses",
+        "Classifier and risk analyser on top"
+      ],
       "stack": [
         "Python",
         "Neo4j",
         "Machine Learning"
       ],
+      "builtBy": "Built by Rohith Kumar S. S., Nithish Raajan N. K. and Mohamed Navith H.",
       "links": []
     },
     {
       "id": "smith-ai",
       "name": "Smith AI",
       "category": "Agentic AI",
-      "tag": "ModelSmith & PaperSmith",
+      "tag": "Grand Finale, TSM Technova 2026",
       "icon": "layers",
-      "description": "ModelSmith & PaperSmith. Grand Finalist, TSM Technova 2026 (National AI Innovation Challenge). One trust engine behind two products: ModelSmith turns a sentence into a trained, security-scanned image classifier (no dataset needed); PaperSmith writes sourced research papers from the user's own material, with every sentence traceable to a source.",
+      "description": "Our team's company pitch for TSM Technova 2026, a national AI innovation challenge. One idea behind two products: AI output you can audit. PaperSmith writes research from the author's own material; ModelSmith turns a sentence into a security-scanned image model. We took it to the Grand Finale.",
+      "highlights": [
+        "Grand Finale, TSM Technova 2026",
+        "Two products sharing one trust engine",
+        "Every sentence and every model decision can be traced"
+      ],
       "stack": [
         "Python",
         "FastAPI",
+        "React",
         "PyTorch",
         "CLIP",
-        "React",
-        "Groq",
-        "Neo4j"
+        "Groq"
       ],
+      "builtBy": "Built by Rohith Kumar S. S., Nithish Raajan N. K. and Mohamed Navith H.",
       "links": [
         [
           "Open PaperSmith",
           "https://rohith-kumar-ss.github.io/papersmith/"
         ]
       ]
+    },
+    {
+      "id": "papersmith",
+      "name": "PaperSmith AI",
+      "category": "Agentic AI",
+      "tag": "Writes your paper from your own material, and never invents",
+      "icon": "file",
+      "description": "A chat workspace with a live paper beside it. Drop in slides, PDFs, spreadsheets and notes; PaperSmith pulls out the claims, asks for what is missing, and writes the pages. Every sentence carries a receipt pointing at the file or answer it came from.",
+      "highlights": [
+        "A verifier rejects any sentence it cannot trace to a source",
+        "Asks a question instead of making up a number",
+        "Exports LaTeX and Word",
+        "Research community: 71,000+ Indian institutions, mentors, co-authoring and peer review"
+      ],
+      "stack": [
+        "FastAPI",
+        "React",
+        "Groq",
+        "DeBERTa NLI",
+        "Supabase",
+        "Neo4j"
+      ],
+      "builtBy": "Built by Rohith Kumar S. S., Nithish Raajan N. K. and Mohamed Navith H.",
+      "links": [
+        [
+          "Open PaperSmith",
+          "https://rohith-kumar-ss.github.io/papersmith/"
+        ]
+      ]
+    },
+    {
+      "id": "modelsmith",
+      "name": "ModelSmith",
+      "category": "Agents",
+      "tag": "Six agents forge an image classifier from one sentence",
+      "icon": "cpu",
+      "description": "Type what you want to recognise and six agents take it from there: a Planner, a Scout that gathers photos from 17 open libraries, a Curator, a Trainer, a Diagnostician and a Sentinel that scans the finished model before you get it.",
+      "highlights": [
+        "Sentence to working model, no dataset needed",
+        "Optional example photos or your own dataset",
+        "Separate Inference Engine to test it on your pictures"
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PyTorch",
+        "CLIP",
+        "React"
+      ],
+      "builtBy": "Built by Rohith Kumar S. S., Nithish Raajan N. K. and Mohamed Navith H.",
+      "links": []
     },
     {
       "id": "sih",
@@ -118,6 +182,7 @@ const portfolio = {
         "SQLAlchemy",
         "Ed25519"
       ],
+      "builtBy": "Built by Rohith Kumar S. S., Nithish Raajan N. K. and Mohamed Navith H.",
       "links": [
         [
           "Anumati Setu",
@@ -142,6 +207,7 @@ const portfolio = {
         "RapidFuzz",
         "Pandas"
       ],
+      "builtBy": "Built by Rohith Kumar S. S., Nithish Raajan N. K. and Mohamed Navith H.",
       "links": [
         [
           "GitHub",
@@ -160,6 +226,7 @@ const portfolio = {
         "Python",
         "Streamlit"
       ],
+      "builtBy": "Built by Mohamed Navith H.",
       "links": [
         [
           "GitHub",
@@ -169,11 +236,18 @@ const portfolio = {
     },
     {
       "id": "genesis",
-      "name": "Genesis'26 Portal & Ideathon Directory",
+      "name": "Genesis'26 Portal",
       "category": "Event platform",
-      "tag": "Amrita IIC",
+      "tag": "The control room for a 20-hour Hackathon and a 24-hour Ideathon",
       "icon": "portal",
-      "description": "Genesis 2026 (Amrita IIC's internal hackathon + ideathon). Coordinated the event and built the control room: live clock, four-round judge scoring with organiser override, Design-Thinking review sheets, and a public results directory so 928 participants across 232 teams could check Final/Rejected status without asking anyone; verified with a 277-check end-to-end test run before going live.",
+      "description": "Teams, judges and organisers all worked in one portal during the event. It ran the clock, the reviews and the ideas, live on GitHub Pages with Supabase behind it.",
+      "highlights": [
+        "Judge scoring across four reviews, averaged, with organiser override",
+        "Design Thinking sheets for the 4-5-3 method",
+        "Timed assessments that lock themselves",
+        "A 3-2-1 inauguration stage to start the clock",
+        "277-check end-to-end test run before going live"
+      ],
       "stack": [
         "JavaScript",
         "Node.js",
@@ -181,13 +255,36 @@ const portfolio = {
         "PostgreSQL",
         "GitHub Pages"
       ],
+      "builtBy": "Built by Rohith Kumar S. S., Nithish Raajan N. K. and Mohamed Navith H.",
       "links": [
         [
-          "Management portal",
+          "Open the portal",
           "https://avv-iic.github.io/Genesis-2026/management_portal/"
-        ],
+        ]
+      ]
+    },
+    {
+      "id": "ideathon-directory",
+      "name": "Ideathon Directory",
+      "category": "Event platform",
+      "tag": "Find any of 232 teams in a second",
+      "icon": "users",
+      "description": "A public directory of every Genesis Ideathon team, with live Final and Rejected status, so 928 participants could check their result without asking anyone.",
+      "highlights": [
+        "Search by team, member or roll number",
+        "Final / Rejected filters that follow the search",
+        "Read-only data straight from Supabase"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Supabase"
+      ],
+      "builtBy": "Built by Rohith Kumar S. S., Nithish Raajan N. K. and Mohamed Navith H.",
+      "links": [
         [
-          "Team directory",
+          "Browse the teams",
           "https://avv-iic.github.io/Genesis-2026/directory/"
         ]
       ]
@@ -205,6 +302,7 @@ const portfolio = {
         "GSAP",
         "Supabase"
       ],
+      "builtBy": "Built by Rohith Kumar S. S., Nithish Raajan N. K. and Mohamed Navith H.",
       "links": [
         [
           "Open GYAN",
@@ -225,6 +323,7 @@ const portfolio = {
         "CSS",
         "SVG"
       ],
+      "builtBy": "Built by Rohith Kumar S. S., Nithish Raajan N. K. and Mohamed Navith H.",
       "links": [
         [
           "Preview IIC Amrita",
@@ -244,6 +343,7 @@ const portfolio = {
         "FastAPI",
         "Neo4j/GDS"
       ],
+      "builtBy": "Built by Rohith Kumar S. S., Nithish Raajan N. K. and Mohamed Navith H.",
       "links": []
     },
     {
@@ -259,6 +359,7 @@ const portfolio = {
         "Supabase",
         "Gemini API"
       ],
+      "builtBy": "Built by Mohamed Navith H.",
       "links": [
         [
           "Open Stylix",
@@ -278,48 +379,69 @@ const portfolio = {
         "Jetpack Compose",
         "ARCore"
       ],
+      "builtBy": "Built by Mohamed Navith H.",
       "links": []
     },
     {
       "id": "gaussian-crf",
-      "name": "A Gaussian CRF for Feed-Forward 3-D Reconstruction",
+      "name": "Accuracy or Appearance? — Gaussian CRF",
       "category": "Computer vision",
-      "tag": "G-CRF Studio",
+      "tag": "A Gaussian CRF for refining feed-forward 3-D reconstruction",
       "icon": "cloud",
-      "description": "Research project refining VGGT reconstruction, achieving 52% smoother surfaces at a 2.4% relative depth-accuracy cost; built G-CRF Studio, a web app comparing raw and refined point clouds.",
+      "description": "Models like VGGT turn a handful of photos into depth and 3-D points in one pass. We asked when a Gaussian CRF actually helps, and found it depends on what you need: looks or measurements.",
+      "highlights": [
+        "Depth-aware kernel: 52% smoother surfaces on all 13 ETH3D test scenes",
+        "Costs only 2.4% relative depth accuracy",
+        "Fusing overlapping views cut VGGT depth error by about 14%",
+        "G-CRF Studio: a web app to compare raw and refined point clouds"
+      ],
       "stack": [
         "PyTorch",
         "VGGT",
-        "DUSt3R"
+        "DUSt3R",
+        "NumPy",
+        "FastAPI",
+        "WebGL"
       ],
+      "builtBy": "Built by Rohith Kumar S. S., Nithish Raajan N. K. and Mohamed Navith H.",
       "links": []
     },
     {
       "id": "lora",
-      "name": "LoRa-Based Long-Range Wide-Area Sensor Network",
-      "category": "Embedded systems",
-      "tag": "LoRaWAN",
+      "name": "LoRa Sensor Network",
+      "category": "Networks",
+      "tag": "Long-range, low-power sensors talking across campus",
       "icon": "radio",
-      "description": "Designed and evaluated a LoRa sensor network for range, reliability and coverage, demonstrating low-power long-distance IoT communication.",
+      "description": "A wide-area sensor network built on LoRa radio, designed and completed as a networking project. It earned strong recognition at the university.",
+      "highlights": [
+        "Long-range, low-power radio links",
+        "Sensor nodes reporting to a gateway"
+      ],
       "stack": [
         "LoRa",
         "LoRaWAN",
         "Embedded"
       ],
+      "builtBy": "Built by Rohith Kumar S. S., Nithish Raajan N. K. and Mohamed Navith H.",
       "links": []
     },
     {
       "id": "canteen",
-      "name": "University Canteen Tracking App",
-      "category": "Mobile development",
-      "tag": "Cross-platform ordering",
+      "name": "Canteen Tracker",
+      "category": "Mobile",
+      "tag": "Order ahead, skip the queue",
       "status": "In progress",
       "icon": "cup",
-      "description": "Cross-platform canteen ordering and queue-tracking app to cut on-campus wait times; currently in progress.",
+      "description": "A cross-platform app for the university canteen that streamlines ordering and cuts the wait. In progress.",
+      "highlights": [
+        "Live order tracking",
+        "Cross-platform from one codebase"
+      ],
       "stack": [
         "Flutter",
         "Supabase"
       ],
+      "builtBy": "Built by Rohith Kumar S. S., Nithish Raajan N. K. and Mohamed Navith H.",
       "links": []
     }
   ],

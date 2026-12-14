@@ -264,7 +264,9 @@ summary:hover .expand, [open] > summary .expand { color: #001411; background: va
 .project:not(#field-shift) > summary:hover .project-title { transform: translateX(1vw); }
 
 .project-copy { padding: clamp(18px, 2.5vw, 44px) 6%; font-size: 1rem; color: var(--text); background: #111b2a; }
-.project-copy > p:not(.project-sub) { max-width: 78ch; font-size: clamp(1rem, 1.25vw, 1.3rem); }
+.project-copy > p:not(.project-sub):not(.project-credit) { max-width: 78ch; font-size: clamp(1rem, 1.25vw, 1.3rem); }
+.project-copy .highlights { margin-top: 16px; color: var(--text-dim); font-size: clamp(.94rem, 1.08vw, 1.06rem); max-width: 74ch; }
+.project-copy .project-credit { margin-top: 18px; font: 500 .8rem/1.5 var(--mono); color: #dce6ff; letter-spacing: .01em; }
 .project-copy .tags { margin-top: 24px; }
 details[open] > :is(.project-copy, .event-body, .study p, .kural p) { animation: enter .35s ease-out; }
 .tags, .links { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -330,6 +332,8 @@ details[open] > :is(.project-copy, .event-body, .study p, .kural p) { animation:
 .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 24px; }
 
 .team-grid figure img { aspect-ratio: 1.15; object-position: center 54%; }
+.team-note { color: var(--text-dim); margin-top: 14px; font-size: .96rem; max-width: 52ch; }
+.team-caption { color: var(--text-dim); margin-top: 14px; font: 400 .82rem/1.55 var(--mono); }
 .people { list-style: none; margin-top: 26px; padding: 0; }
 .people li { margin: 0; border-top: 1px solid var(--line); }
 .people li:last-child { border-bottom: 1px solid var(--line); }
