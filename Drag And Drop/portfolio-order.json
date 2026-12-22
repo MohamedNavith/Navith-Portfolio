@@ -29,9 +29,9 @@
     "canteen"
   ],
   "stats": [
+    "genesis-participants",
     "nasa-top",
     "nasa-submissions",
-    "genesis-participants",
     "genesis-teams",
     "amazon-score"
   ],
