@@ -1,0 +1,70 @@
+{
+  "sections": [
+    "hero",
+    "work",
+    "hackathons",
+    "about",
+    "team",
+    "contact"
+  ],
+  "projects": [
+    "field-shift",
+    "sahyog",
+    "wallet-explorer",
+    "smith-ai",
+    "papersmith",
+    "modelsmith",
+    "sih",
+    "amazon",
+    "superr",
+    "genesis",
+    "ideathon-directory",
+    "gyan",
+    "iic-website",
+    "rice",
+    "stylix",
+    "measure-ar",
+    "gaussian-crf",
+    "lora",
+    "canteen"
+  ],
+  "stats": [
+    "nasa-top",
+    "nasa-submissions",
+    "genesis-participants",
+    "genesis-teams",
+    "amazon-score"
+  ],
+  "skills": {
+    "languages": [
+      "Python",
+      "R",
+      "C++",
+      "JavaScript",
+      "TypeScript",
+      "Dart",
+      "Kotlin"
+    ],
+    "data-ml": [
+      "Scikit-learn",
+      "PyTorch",
+      "Neo4j (Cypher)",
+      "Pandas",
+      "FastAPI"
+    ],
+    "platforms": [
+      "Supabase",
+      "PostgreSQL",
+      "React",
+      "Flutter",
+      "Git",
+      "GitHub Pages"
+    ],
+    "analytics": [
+      "Microsoft Excel",
+      "Power BI",
+      "Tableau",
+      "Database Management"
+    ]
+  }
+}

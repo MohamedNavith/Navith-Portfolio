@@ -9,6 +9,7 @@
 Virudhunagar, Tamil Nadu · Based in Coimbatore, India
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-Live_Site-ffcb30?style=for-the-badge&logoColor=080e1a)](https://mohamednavith.github.io/Navith-Portfolio/)
+[![Drag and Drop](https://img.shields.io/badge/Portfolio-Drag_And_Drop-003A2F?style=for-the-badge&logoColor=C9A227)](https://mohamednavith.github.io/Navith-Portfolio-Drag-And-Drop/Drag%20And%20Drop/)
 [![Résumé](https://img.shields.io/badge/R%C3%A9sum%C3%A9-Download_PDF-101b2c?style=for-the-badge&logo=adobeacrobatreader&logoColor=ffcb30)](assets/Mohamed_Navith_H_Resume.pdf)
 [![GitHub](https://img.shields.io/badge/GitHub-MohamedNavith-181717?style=for-the-badge&logo=github)](https://github.com/MohamedNavith)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Mohamed_Navith-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/mohamed-navith-bb20892bb/)
