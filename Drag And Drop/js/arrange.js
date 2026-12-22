@@ -210,7 +210,7 @@
     });
   }
 
-  sortable(main, 'section', { direction: 'vertical', invertSwap: true });
+  sortable(main, 'section', { direction: 'vertical' });
   sortable(sectionList, 'overview', { direction: 'vertical' });
   sortable(projects, 'project', { direction: 'vertical' });
   sortable(numbers, 'stat', { direction: 'horizontal' });
