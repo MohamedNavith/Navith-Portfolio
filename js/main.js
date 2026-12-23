@@ -14,6 +14,8 @@
     return '#';
   };
 
+  let lenis = null;
+  let motion = null;
   let fallback = null;
   let hovered = null;
   let total = 1;
@@ -27,7 +29,6 @@
   const cursor = $('.cursor');
   const dot = $('.cursor i');
   const ring = $('.cursor span');
-  const browseMotion = () => !reduced.matches && !['recruiter', 'deep'].includes(document.documentElement.dataset.path);
 
   const paths = {
     sprout: 'M12 22V11C11 4 5 4 2 4c0 7 4 10 10 10m0 2C12 8 17 7 22 7c0 7-4 10-10 10M4 22h16',
@@ -67,19 +68,15 @@
     const scrolled = scrollY;
     progress.style.transform = 'scaleX(' + Math.min(1, scrolled / total) + ')';
     const last = sections[sections.length - 1];
-    const marker = scrolled + innerHeight * .28;
-    let i = -1;
-    offsets.forEach((offset, index) => {
-      if (offset < marker && (i < 0 || offset > offsets[i])) i = index;
-    });
-    if (!last.hidden && (scrolled >= total - 4 || last.getBoundingClientRect().top <= innerHeight * .65)) {
+    let i = offsets.findLastIndex(offset => offset < scrolled + innerHeight * .28);
+    if (scrolled >= total - 4 || (last && last.getBoundingClientRect().top <= innerHeight * .65)) {
       i = sections.length - 1;
     }
     linksInPage.forEach((a, k) => a.classList.toggle('current', i === k));
   }
   function measure() {
     total = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    offsets = sections.map(s => s.getClientRects().length ? s.getBoundingClientRect().top + scrollY : Infinity);
+    offsets = sections.map(s => s.getBoundingClientRect().top + scrollY);
     position();
   }
 
@@ -120,11 +117,11 @@
       ${studyLink}
     </details>` : '';
     const heroImg = project.featuredImage
-      ? `<img class="fields" src="${safeUrl(project.featuredImage)}" width="1500" height="625" loading="lazy" alt="">`
+      ? `<img class="fields" src="${safeUrl(project.featuredImage)}" width="1942" height="809" loading="lazy" alt="">`
       : '';
     const statusPill = project.status ? `<span class="status-pill">${esc(project.status)}</span>` : '';
     const taglineText = project.bannerTag || project.tag || '';
-    const subCopy = project.tag
+    const subCopy = (!project.bannerTag && project.tag)
       ? `<p class="project-sub">${esc(project.tag)}</p>`
       : '';
     const highlightsList = (project.highlights && project.highlights.length)
@@ -134,21 +131,19 @@
       ? `<p class="project-credit">${esc(project.builtBy)}</p>`
       : '';
     return `<details class="project" id="${esc(project.id)}">
-      <summary aria-labelledby="${esc(project.id)}-title">
-        ${heroImg ? `<span class="project-cover">${heroImg}</span>` : ''}
+      <summary>
+        ${heroImg}
         <span class="emblem"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[project.icon] || paths.layers}"/></svg></span>
         <span class="label"><span>${esc(project.category)}</span>${statusPill}</span>
-        <span class="project-title" id="${esc(project.id)}-title">${esc(project.name)}</span>
+        <span class="project-title">${esc(project.name)}</span>
         <span class="tagline">${esc(taglineText)}</span>
-        <span class="project-impact">${esc(project.impact)}</span>
-        <span class="project-preview"></span>
         <span class="expand" aria-hidden="true"></span>
       </summary>
       <div class="project-copy">
-        <span class="project-full"><span class="project-description">${esc(project.description)}</span>
-          <span class="tags">${tags(project.stack)}</span></span>
         ${subCopy}
+        <p>${esc(project.description)}</p>
         ${highlightsList}
+        <div class="tags">${tags(project.stack)}</div>
         ${creditLine}
         ${studyContent}
         <div class="links">${links(project)}</div>
@@ -156,7 +151,31 @@
     </details>`;
   }).join('');
 
-  const showInPath = setupPaths(projects, categories, measure);
+  function filterProjects(label) {
+    const activeIds = categories[label] || categories.All;
+    for (const filter of all('.filters button')) {
+      filter.setAttribute('aria-pressed', String(filter.textContent === label));
+    }
+    for (const item of all('.project')) {
+      item.hidden = !activeIds.includes(item.id);
+      item.dataset.revealed = '1';
+      window.gsap?.set(item, { clearProps: 'opacity,transform' });
+    }
+    if (!reduced.matches) {
+      all('.project:not([hidden]) > summary').forEach((item, i) => {
+        item.animate(
+          [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 480, delay: Math.min(i, 6) * 42, easing: 'cubic-bezier(.22,.85,.2,1)', fill: 'backwards' }
+        );
+      });
+    }
+    lenis?.resize?.();
+    window.ScrollTrigger?.refresh();
+    measure();
+  }
+  for (const button of all('.filters button')) {
+    button.addEventListener('click', () => filterProjects(button.textContent));
+  }
 
   $('.events').innerHTML = events.map(event => {
     const project = projects.find(item => item.id === event.project);
@@ -223,12 +242,15 @@
   function openTarget(hash) {
     if (!hash || hash.length < 2) return null;
     const target = document.getElementById(hash.slice(1));
-    showInPath(target);
-    if (target?.matches('.project')) target.open = true;
+    if (target?.matches('.project')) {
+      if (target.hidden) filterProjects('All');
+      target.open = true;
+    }
     return target;
   }
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
+    if (link && reduced.matches) openTarget(link.hash);
     if (link || !event.target.closest('header')) setMenu(false);
   });
   if (location.hash) {
@@ -239,12 +261,17 @@
     const target = openTarget(location.hash);
     if (target) {
       const top = Math.max(0, target.getBoundingClientRect().top + scrollY - header.clientHeight - 12);
-      window.scrollTo({ top, behavior: 'instant' });
+      if (lenis && !reduced.matches) lenis.scrollTo(top, { duration: .85 });
+      else window.scrollTo({ top, behavior: reduced.matches ? 'auto' : 'smooth' });
     }
   };
   window.addEventListener('hashchange', syncFromLocation);
+  window.addEventListener('popstate', syncFromLocation);
   document.addEventListener('toggle', event => {
-    if (event.target.matches('details')) measure();
+    if (event.target.matches('details')) {
+      lenis?.resize?.();
+      window.ScrollTrigger?.refresh();
+    }
   }, true);
 
   const cover = $('.intro-cover');
@@ -265,13 +292,13 @@
     cover.hidden = true;
     entranceAnims.forEach(a => a.finish?.());
   }
-  if (!browseMotion() || location.hash || performance.now() > 780) {
+  if (reduced.matches || location.hash || performance.now() > 780) {
     skipIntro();
   } else {
     cover.addEventListener('animationend', event => {
       if (event.target === cover) skipIntro();
     });
-    for (const type of ['click', 'keydown', 'wheel']) {
+    for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) {
       addEventListener(type, skipIntro, { once: true, passive: true });
     }
     const delay = Math.max(0, 390 - performance.now());
@@ -287,7 +314,7 @@
     const start = performance.now();
     const format = new Intl.NumberFormat('en-US', { maximumFractionDigits: end % 1 ? 2 : 0 });
     function tick(now) {
-      const elapsed = browseMotion() ? Math.min(1, (now - start) / 1100) : 1;
+      const elapsed = reduced.matches ? 1 : Math.min(1, (now - start) / 1100);
       element.textContent = format.format(end * (1 - (1 - elapsed) ** 3));
       if (elapsed < 1) requestAnimationFrame(tick);
     }
@@ -297,7 +324,7 @@
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       counterObserver.unobserve(entry.target);
-      if (browseMotion()) countUp(entry.target);
+      if (!reduced.matches) countUp(entry.target);
     }
   });
   all('[data-count]').forEach(item => counterObserver.observe(item));
@@ -305,41 +332,97 @@
   const revealTargets = '.block h2, .project:not(#field-shift), .bio-grid > *, .numbers > p, .people > li, .team-grid figure, .events > *, .skills > div, footer h2, .kural';
 
   function setupMotion() {
+    const gsap = window.gsap;
+    const ScrollTrigger = gsap && window.ScrollTrigger;
+    lenis?.destroy();
+    lenis = null;
+    motion?.revert();
     fallback?.disconnect();
-    if (!browseMotion()) {
+
+    if (reduced.matches) {
       skipIntro();
-      for (const animation of document.getAnimations()) {
-        if (animation.id === 'browse-motion') animation.finish();
+      document.getAnimations().filter(a => a.effect?.target?.closest('.hero')).forEach(a => a.cancel());
+      gsap?.killTweensOf(revealTargets);
+      for (const element of all(revealTargets)) {
+        element.dataset.revealed = '1';
+        element.style.removeProperty('opacity');
+        element.style.removeProperty('transform');
       }
       return;
     }
-    fallback = new IntersectionObserver(entries => {
-      const visible = entries.filter(entry => entry.isIntersecting);
-      visible.forEach(({ target }, index) => {
-        fallback.unobserve(target);
-        target.dataset.revealed = '1';
-        if (!browseMotion()) return;
-        const animation = target.animate(
-          [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
-          { duration: 680, delay: (index % 6) * 50, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' }
-        );
-        animation.id = 'browse-motion';
+
+    if (typeof window.Lenis === 'function') {
+      lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true });
+      if (ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
+      const instance = lenis;
+      function advance(time) {
+        if (instance !== lenis || reduced.matches) return;
+        instance.raf(time);
+        requestAnimationFrame(advance);
+      }
+      requestAnimationFrame(advance);
+    }
+
+    if (ScrollTrigger) {
+      motion = gsap.context(() => {
+        const belowFold = [];
+        for (const el of all(revealTargets)) {
+          if (el.dataset.revealed === '1' || el.hidden || el.getBoundingClientRect().top <= innerHeight) {
+            el.dataset.revealed = '1';
+          } else {
+            belowFold.push(el);
+          }
+        }
+        if (!belowFold.length) return;
+        gsap.set(belowFold, { opacity: 0, y: 24 });
+        ScrollTrigger.batch(belowFold, {
+          start: 'top 95%', once: true, interval: .045, batchMax: 6,
+          onEnter(batch) {
+            batch.forEach(el => { el.dataset.revealed = '1'; });
+            gsap.to(batch, {
+              opacity: 1, y: 0, duration: .78, ease: 'power3.out',
+              stagger: .045, overwrite: 'auto', clearProps: 'opacity,transform'
+            });
+          },
+          onEnterBack(batch) {
+            batch.forEach(el => { el.dataset.revealed = '1'; });
+            gsap.set(batch, { clearProps: 'opacity,transform' });
+          }
+        });
       });
-    });
-    all(revealTargets).filter(el => el.dataset.revealed !== '1').forEach(item => fallback.observe(item));
+    } else {
+      fallback = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting);
+        visible.forEach(({ target }, index) => {
+          if (reduced.matches) return;
+          fallback.unobserve(target);
+          target.dataset.revealed = '1';
+          target.animate(
+            [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
+            { duration: 680, delay: (index % 6) * 50, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' }
+          );
+        });
+      });
+      all(revealTargets).filter(el => el.dataset.revealed !== '1').forEach(item => fallback.observe(item));
+    }
   }
   setupMotion();
   reduced.addEventListener('change', setupMotion);
-  document.addEventListener('portfolio:path', setupMotion);
 
   // Let the native hash and focus history survive animated in-page jumps.
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (reduced.matches) return;
     const target = openTarget(link.hash);
     if (!target || link.matches('.skip')) return;
     event.preventDefault();
     if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    const section = target.closest('section, footer');
+    [target, section].filter(Boolean).forEach(el => {
+      el.dataset.revealed = '1';
+      window.gsap?.set(el, { clearProps: 'opacity,transform' });
+    });
     const top = Math.max(0, target.getBoundingClientRect().top + scrollY - header.clientHeight - 12);
     const focus = () => {
       const focusTarget = target.matches('.project') ? target.querySelector(':scope > summary') : target;
@@ -347,8 +430,17 @@
       if (!focusTarget.hasAttribute('tabindex') && !focusTarget.matches('summary')) focusTarget.tabIndex = -1;
       focusTarget.focus({ preventScroll: true });
     };
-    window.scrollTo({ top, behavior: browseMotion() ? 'smooth' : 'instant' });
-    focus();
+    if (lenis) {
+      lenis.resize?.();
+      lenis.scrollTo(top, {
+        duration: Math.min(1.65, .84 + Math.abs(top - scrollY) / 7400),
+        easing: t => 1 - Math.pow(1 - t, 4),
+        onComplete: focus
+      });
+    } else {
+      window.scrollTo({ top, behavior: 'smooth' });
+      focus();
+    }
   });
 
   new ResizeObserver(measure).observe(document.body);
@@ -356,14 +448,14 @@
   addEventListener('resize', measure);
   measure();
 
-  // Browsing keeps the original soft transitions on native disclosure controls.
+  // The native details state, keyboard and direct project URLs also work without GSAP.
   const activeTweens = new Set();
   for (const panel of all('.project,.event,.study,.kural')) {
     const summary = panel.querySelector(':scope > summary');
     if (!summary) continue;
     let tween;
     summary.addEventListener('click', event => {
-      if (!browseMotion() || !panel.animate || event.target.closest('a')) return;
+      if (reduced.matches || !panel.animate || event.target.closest('a')) return;
       event.preventDefault();
       const start = panel.getBoundingClientRect().height;
       const opening = !panel.open || !!panel.dataset.closing;
@@ -384,16 +476,16 @@
         delete panel.dataset.closing;
         tween = null;
         if (hovered === summary) ring.textContent = cursorLabel(summary);
+        lenis?.resize?.();
+        window.ScrollTrigger?.refresh();
         measure();
       };
       tween.oncancel = () => activeTweens.delete(tween);
     });
   }
-  function finishTweens() {
-    if (!browseMotion()) activeTweens.forEach(tween => tween.finish());
-  }
-  reduced.addEventListener('change', finishTweens);
-  document.addEventListener('portfolio:path', finishTweens);
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) activeTweens.forEach(t => t.finish?.());
+  });
 
   // Preserve the original framing when a visitor opens a photograph.
   const viewer = $('#viewer');
@@ -412,12 +504,14 @@
       full.src = link.href;
       hideCursor();
       viewer.showModal();
+      lenis?.stop();
     });
   }
   viewer.addEventListener('click', event => {
     if (event.target === viewer) viewer.close();
   });
   viewer.addEventListener('close', () => {
+    lenis?.start();
     full.removeAttribute('src');
     full.removeAttribute('width');
     full.removeAttribute('height');
@@ -428,12 +522,11 @@
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       photoObserver.unobserve(entry.target);
-      if (!browseMotion() || !entry.target.animate) continue;
+      if (reduced.matches || !entry.target.animate) continue;
       const animation = entry.target.animate([
         { clipPath: 'inset(0 0 100% 0 round 18px)', transform: 'translateY(24px)' },
         { clipPath: 'inset(0 0 0 0 round 18px)', transform: 'none' }
       ], { duration: 950, delay, fill: 'backwards', easing: 'cubic-bezier(.21,.78,.19,1)' });
-      animation.id = 'browse-motion';
       entry.target.addEventListener('focus', () => animation.finish(), { once: true });
       delay += 55;
     }
@@ -448,7 +541,7 @@
   let scheduled = false;
   function travel() {
     scheduled = false;
-    if (!browseMotion()) return;
+    if (reduced.matches) return;
     const poses = Array.from(inView, el => [el, el.getBoundingClientRect()]);
     for (const [el, box] of poses) {
       const ratio = Math.max(0, Math.min(1, (innerHeight - box.top) / (innerHeight + box.height)));
@@ -468,7 +561,7 @@
     }
   }
   function queueTravel() {
-    if (!scheduled && inView.size && browseMotion()) {
+    if (!scheduled && inView.size && !reduced.matches) {
       scheduled = true;
       requestAnimationFrame(travel);
     }
@@ -480,32 +573,44 @@
   stages.forEach(el => seen.observe(el));
   addEventListener('scroll', queueTravel, { passive: true });
   addEventListener('resize', queueTravel);
-  function resetTravel() {
+  reduced.addEventListener('change', () => {
     for (const el of stages) {
       el.style.removeProperty('clip-path');
       el.querySelector('img')?.style.removeProperty('transform');
     }
     queueTravel();
-  }
-  reduced.addEventListener('change', resetTravel);
-  document.addEventListener('portfolio:path', resetTravel);
+  });
 
   for (const fig of frames) {
     fig.addEventListener('pointermove', e => {
-      if (!browseMotion() || !fine.matches || e.pointerType !== 'mouse') return;
+      if (reduced.matches || !fine.matches || e.pointerType !== 'mouse') return;
       const rect = fig.getBoundingClientRect();
       fig.style.rotate = (.5 - (e.clientY - rect.top) / rect.height) + ' ' + ((e.clientX - rect.left) / rect.width - .5) + ' 0 4deg';
     });
     fig.addEventListener('pointerleave', () => fig.style.removeProperty('rotate'));
   }
 
-  const magnets = new WeakMap();
-  const tracker = element => (x, y) => {
-    element.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-  };
-  const moveDot = tracker(dot);
-  const moveRing = tracker(ring);
-  cursor.classList.add('native-trail');
+  let magnets = new WeakMap();
+  function tracker(element, duration) {
+    if (window.gsap?.quickTo) {
+      const xTo = window.gsap.quickTo(element, 'x', { duration, ease: 'power3' });
+      const yTo = window.gsap.quickTo(element, 'y', { duration, ease: 'power3' });
+      return (x, y) => { xTo(x); yTo(y); };
+    }
+    return (x, y) => { element.style.transform = `translate3d(${x}px,${y}px,0)`; };
+  }
+  let moveDot = tracker(dot, .12);
+  let moveRing = tracker(ring, .45);
+  if (!window.gsap?.quickTo) cursor.classList.add('native-trail');
+
+  function upgradeCursor() {
+    if (!window.gsap?.quickTo) return;
+    cursor.classList.remove('native-trail');
+    all('.native-pull').forEach(el => el.classList.remove('native-pull'));
+    magnets = new WeakMap();
+    moveDot = tracker(dot, .12);
+    moveRing = tracker(ring, .45);
+  }
 
   function release() {
     if (hovered) magnets.get(hovered)?.(0, 0);
@@ -518,12 +623,13 @@
     document.body.classList.remove('custom');
   }
   document.addEventListener('pointermove', event => {
-    if (viewer.open || !browseMotion() || !fine.matches || event.pointerType !== 'mouse') {
+    if (viewer.open || reduced.matches || !fine.matches || event.pointerType !== 'mouse') {
       if (document.body.classList.contains('custom')) hideCursor();
       return;
     }
     const { clientX: x, clientY: y } = event;
     if (!document.body.classList.contains('custom')) {
+      if (window.gsap) window.gsap.set([dot, ring], { x, y });
       document.body.classList.add('custom');
     }
     moveDot(x, y);
@@ -534,8 +640,8 @@
     if (!hovered) {
       hovered = target;
       if (target.matches('.button, .socials a') && !magnets.has(target)) {
-        target.classList.add('native-pull');
-        magnets.set(target, tracker(target));
+        if (!window.gsap?.quickTo) target.classList.add('native-pull');
+        magnets.set(target, tracker(target, .32));
       }
     }
     const label = cursorLabel(target);
@@ -556,5 +662,25 @@
   window.addEventListener('blur', hideCursor);
   reduced.addEventListener('change', hideCursor);
 
-  document.addEventListener('portfolio:path', hideCursor);
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      const timer = setTimeout(() => { s.remove(); reject(new Error('timeout')); }, 4500);
+      s.onload = () => { clearTimeout(timer); resolve(); };
+      s.onerror = () => { clearTimeout(timer); s.remove(); reject(new Error('load failed')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  Promise.all([
+    loadScript('https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js')
+      .then(() => loadScript('https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js')),
+    loadScript('https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js')
+  ]).then(() => {
+    if (window.gsap && window.ScrollTrigger) window.gsap.registerPlugin(window.ScrollTrigger);
+    setupMotion();
+    upgradeCursor();
+  }).catch(() => {});
 })();

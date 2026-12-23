@@ -3,38 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0A0C0A">
+  <meta name="theme-color" content="#080e1a">
   <title>Mohamed Navith H. — Data Science Portfolio</title>
   <meta name="description" content="Mohamed Navith H. — Data science student at Amrita, Coimbatore. Explore Field Shift, a NASA Space Apps Global Nominee, and projects in machine learning, agentic AI and blockchain forensics.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Mohamed Navith H. — Data Science Portfolio">
-  <meta property="og:description" content="Explore 19 projects in applied AI, geospatial data, and blockchain forensics. Choose Recruiter View, Project Deep-Dive, or Just Browsing.">
-  <meta property="og:url" content="https://mohamednavith.github.io/Navith-Portfolio/">
-  <meta property="og:image" content="https://mohamednavith.github.io/Navith-Portfolio/assets/img/social-preview.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mohamed Navith H. beside his Data Science Portfolio title and the words ‘19 projects across three paths.’">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://mohamednavith.github.io/Navith-Portfolio/assets/img/social-preview.jpg">
-  <meta name="twitter:image:alt" content="Mohamed Navith H. beside his Data Science Portfolio title and the words ‘19 projects across three paths.’">
+  <meta property="og:description" content="Data science student at Amrita, Coimbatore. Projects in applied machine learning, agentic AI, geospatial data, and blockchain forensics.">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" href="assets/fonts/anton.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fonts/mono.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/img/navith-b612.webp" as="image">
   <script>
-    const params = new URLSearchParams(location.search);
-    const layout = params.get("look");
+    const layout = new URLSearchParams(location.search).get("look");
     if (["studio", "cover"].includes(layout)) document.documentElement.dataset.look = layout;
-    if (location.hash || params.has("path") || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("skip-intro");
     }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <script defer src="js/data.js?v=2"></script>
-  <script defer src="js/paths.js"></script>
-  <script defer src="js/hero.js?v=2"></script>
-  <script defer src="js/main.js?v=2"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/hero.js"></script>
+  <script defer src="js/main.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -53,14 +45,8 @@
     <div class="wrap bar">
       <a class="brand" href="#main" aria-label="Mohamed Navith H. home"><img src="assets/mark.svg" alt="" width="76" height="40"></a>
       <nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#hackathons">Hackathons</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-      <div class="header-actions">
-        <a class="button ghost resume" href="assets/Mohamed_Navith_H_Resume.pdf" download aria-label="Résumé" data-cursor="Save"><svg aria-hidden="true"><use href="#download"/></svg><span>Résumé</span></a>
-        <details id="path-switcher" class="path-switcher">
-          <summary><span id="path-label">Choose path</span><span class="chevron" aria-hidden="true"></span></summary>
-          <div class="path-menu" aria-label="Switch portfolio path" role="group"></div>
-        </details>
-        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
-      </div>
+      <a class="button ghost resume" href="assets/Mohamed_Navith_H_Resume.pdf" download data-cursor="Save"><svg aria-hidden="true"><use href="#download"/></svg>Résumé</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -73,7 +59,7 @@
           <div class="intro">
             <p class="description">I build tools that make complex data easier to act on — from crop planning with satellite data to tracing transactions across blockchains.</p>
             <div class="actions">
-              <a class="button primary" href="#paths"><svg aria-hidden="true"><use href="#grid"/></svg>Explore work</a>
+              <a class="button primary" href="#work"><svg aria-hidden="true"><use href="#grid"/></svg>Explore work</a>
               <a class="button ghost" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg>Get in touch</a>
             </div>
           </div>
@@ -81,7 +67,7 @@
         <figure class="portrait">
           <div class="sun" aria-hidden="true"><em></em><i></i><b></b></div>
           <div class="model">
-            <img src="assets/img/navith-b612.webp" width="900" height="1089" fetchpriority="high" alt="Mohamed Navith H. in a blue shirt">
+            <img src="assets/img/navith-b612.webp" width="1000" height="1210" fetchpriority="high" alt="Mohamed Navith H. in a blue shirt">
           </div>
         </figure>
         <div class="flare" aria-hidden="true"></div>
@@ -94,38 +80,20 @@
         </svg>
         <div class="hero-foot">
           <div class="socials"></div>
-          <a href="#paths" class="cue"><i></i>Scroll to explore</a>
+          <a href="#work" class="cue"><i></i>Scroll to explore</a>
           <div class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Coimbatore, India <time id="clock"></time></div>
         </div>
       </div>
     </section>
-    <section class="wayfinding" id="paths" aria-labelledby="paths-heading">
-      <div class="wrap">
-        <div class="path-heading">
-          <div><h2 id="paths-heading">Choose your path<span>.</span></h2>
-          <p>Start with what you came to see. You can switch views as you go.</p></div>
-          <img class="path-map" src="assets/img/path-map.webp" width="200" height="100" alt="" loading="lazy" decoding="async">
-        </div>
-        <div class="path-options" role="group" aria-label="Portfolio paths"></div>
-      </div>
-    </section>
-    <div id="path-content">
-    <section class="wrap block" id="recruiter-overview" aria-labelledby="recruiter-heading" hidden>
-      <h2 id="recruiter-heading">Recruiter overview<span>.</span></h2>
-      <div id="recruiter-stats"></div>
-      <div class="recruiter-credentials"></div>
-    </section>
     <section class="wrap block" id="work" aria-labelledby="work-heading">
       <div class="heading"><h2 id="work-heading">Projects<span>.</span></h2>
-        <p id="project-count" class="project-count" role="status"></p>
+        <div class="filters" role="group" aria-label="Filter projects"></div>
       </div>
-      <div class="filters" role="group" aria-label="Filter projects" hidden></div>
-      <div class="projects" id="project-grid"></div>
-      <button id="show-projects" class="button ghost" type="button" aria-controls="project-grid" hidden></button>
+      <div class="projects"></div>
     </section>
-    <div class="paper" id="achievements"><section class="wrap block" id="hackathons" aria-labelledby="events-heading">
+    <div class="paper"><section class="wrap block" id="hackathons" aria-labelledby="events-heading">
       <h2 id="events-heading">Hackathons <span>&amp;</span><br> achievements</h2>
-      <div class="numbers" id="stats" aria-label="Portfolio statistics" role="group">
+      <div class="numbers">
         <p><b>Top <span data-count="10">10</span>%</b>NASA Space Apps Global Nominee</p>
         <p><b><span data-count="22000">22,000</span>+</b>NASA Space Apps submissions</p>
         <p><b data-count="928">928</b>Genesis participants</p>
@@ -151,8 +119,8 @@
         <div>
           <p class="bio"></p>
           <p class="origin">Virudhunagar, Tamil Nadu · Based in Coimbatore, India</p>
-          <div class="credential" id="education-group"><h3>Education</h3><p id="status"></p><p id="education"></p></div>
-          <div class="credential" id="certifications-group"><h3>Certifications</h3><ul id="certifications"></ul></div>
+          <h3>Education</h3><p id="status"></p><p id="education"></p>
+          <h3>Certifications</h3><ul id="certifications"></ul>
         </div>
         <figure class="stage"><img loading="lazy" width="1380" height="1035" src="assets/img/stage.webp" alt="Mohamed Navith receiving recognition on stage"></figure>
       </div>
@@ -161,13 +129,11 @@
           <img loading="lazy" width="1536" height="1024" src="assets/img/council.webp" alt="Group photograph at the IIC Excellence Awards at Amrita Vishwa Vidyapeetham">
           <svg aria-hidden="true"><use href="#arrow"/></svg>
         </a></figure>
-        <div class="credential" id="leadership-group"><h3>Leadership</h3><a class="inline" href="https://www.amrita.edu/campus/coimbatore/iic/">Institution's Innovation Council (IIC), Amrita Vishwa Vidyapeetham</a><ul id="leadership"></ul></div>
+        <div><h3>Leadership</h3><a class="inline" href="https://www.amrita.edu/campus/coimbatore/iic/">Institution's Innovation Council (IIC), Amrita Vishwa Vidyapeetham</a><ul id="leadership"></ul></div>
       </div>
-      <div class="credential" id="skills-group">
-        <div class="skill-head"><h3>Skills</h3><button id="pause" aria-pressed="false" type="button">Pause ticker</button></div>
-        <div class="ticker" aria-hidden="true"><div></div></div>
-        <div class="skills"></div>
-      </div>
+      <div class="skill-head"><h3>Skills</h3><button id="pause" aria-pressed="false" type="button">Pause ticker</button></div>
+      <div class="ticker" aria-hidden="true"><div></div></div>
+      <div class="skills"></div>
     </section>
     <section class="wrap block" id="team" aria-labelledby="team-heading">
       <div class="team-head">
@@ -193,7 +159,6 @@
         </div>
       </div>
     </section>
-    </div>
   </main>
   <footer id="contact">
     <div class="wrap">
@@ -206,7 +171,7 @@
       <div class="bottom"><a href="#main">Back to top</a><a href="#team">Team Kernels</a><div class="socials"></div></div>
     </div>
   </footer>
-  <dialog id="viewer" aria-label="Full photograph">
+  <dialog id="viewer" aria-label="Full photograph" data-lenis-prevent>
     <form method="dialog"><button type="submit" aria-label="Close photograph" autofocus>×</button></form>
     <img alt="">
   </dialog>
