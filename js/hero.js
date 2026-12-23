@@ -7,6 +7,7 @@
   const disc = layer('.sun'), trails = layer('.trails');
   const name = layer('h1'), signature = layer('.autograph'), lead = layer('.intro');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = () => !reduce.matches && !['recruiter', 'deep'].includes(document.documentElement.dataset.path);
   const mobile = matchMedia('(max-width:760px)');
   const clock = document.getElementById('clock');
   if (clock) {
@@ -31,13 +32,13 @@
   let x = 0, y = 0, toX = 0, toY = 0, raf = 0;
   let height = Math.max(1, hero.offsetHeight);
   function queue() {
-    if (!raf && !document.hidden && inView && !reduce.matches && scrollY < height + 80) {
+    if (!raf && !document.hidden && inView && motion() && scrollY < height + 80) {
       raf = requestAnimationFrame(draw);
     }
   }
   function draw() {
     raf = 0;
-    if (reduce.matches || !inView || document.hidden) return;
+    if (!motion() || !inView || document.hidden) return;
     x += (toX - x) * .095;
     y += (toY - y) * .095;
     const p = Math.min(1, Math.max(0, scrollY / height));
@@ -55,7 +56,7 @@
     if (Math.abs(toX - x) + Math.abs(toY - y) > .001) queue();
   }
   hero.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch' || reduce.matches) return;
+    if (e.pointerType === 'touch' || !motion()) return;
     toX = e.clientX / innerWidth * 2 - 1;
     toY = e.clientY / innerHeight * 2 - 1;
     queue();
@@ -67,14 +68,16 @@
     queue();
   }).observe(hero);
 
-  reduce.addEventListener('change', () => {
+  function resetMotion() {
     for (const el of [wash, photo, flare, name, signature, lead, disc, trails]) {
       el?.style.removeProperty('transform');
     }
     queue();
-  });
+  }
+  reduce.addEventListener('change', resetMotion);
+  document.addEventListener('portfolio:path', resetMotion);
 
-  if (!reduce.matches && !location.hash && performance.now() < 780) {
+  if (motion() && !location.hash && !new URLSearchParams(location.search).has('path') && performance.now() < 780) {
     const delay = Math.max(0, 360 - performance.now());
     const opts = { duration: 1320, delay, easing: 'cubic-bezier(.16,.83,.23,1)', fill: 'backwards' };
     const introAnims = [
@@ -83,7 +86,7 @@
       trails.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { ...opts, duration: 1080 }),
       layer('.light').animate([{ opacity: 0, transform: 'translateX(6%) scale(1.35)' }, {}], opts)
     ];
-    for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) {
+    for (const type of ['click', 'keydown', 'wheel']) {
       addEventListener(type, () => introAnims.forEach(a => a.finish?.()), { once: true, passive: true });
     }
   }

@@ -24,6 +24,7 @@ const portfolio = {
     {
       "id": "field-shift",
       "name": "Field Shift",
+      "impact": "NASA Space Apps Global Nominee, top 10%, for a crop-rotation explorer using 30 years of data.",
       "category": "Geospatial data",
       "tag": "NASA Global Nominee",
       "bannerTag": "NASA Space Apps 2026 · Global Nominee · Top 10%",
@@ -59,6 +60,7 @@ const portfolio = {
     {
       "id": "sahyog",
       "name": "SAHYOG",
+      "impact": "Traces funds from suspect wallets and documents the evidence in a forensic report.",
       "category": "Blockchain forensics",
       "tag": "Investigation workflow",
       "icon": "network",
@@ -74,6 +76,7 @@ const portfolio = {
     {
       "id": "wallet-explorer",
       "name": "Crypto Forensics",
+      "impact": "Earned special recognition at Anokha 2026 for graph-based Bitcoin investigations.",
       "category": "Graph analytics",
       "tag": "Following illicit money through the Bitcoin graph",
       "icon": "wallet",
@@ -94,6 +97,7 @@ const portfolio = {
     {
       "id": "smith-ai",
       "name": "Smith AI",
+      "impact": "Reached the TSM Technova 2026 Grand Finale with two auditable AI products.",
       "category": "Agentic AI",
       "tag": "Grand Finale, TSM Technova 2026",
       "icon": "layers",
@@ -122,6 +126,7 @@ const portfolio = {
     {
       "id": "papersmith",
       "name": "PaperSmith AI",
+      "impact": "Drafts research papers and traces every claim back to the author's own sources.",
       "category": "Agentic AI",
       "tag": "Writes your paper from your own material, and never invents",
       "icon": "file",
@@ -151,6 +156,7 @@ const portfolio = {
     {
       "id": "modelsmith",
       "name": "ModelSmith",
+      "impact": "Turns a sentence into a security-scanned image classifier using six agents.",
       "category": "Agents",
       "tag": "Six agents forge an image classifier from one sentence",
       "icon": "cpu",
@@ -173,6 +179,7 @@ const portfolio = {
     {
       "id": "sih",
       "name": "Anumati Setu & Nidhi Kavach",
+      "impact": "Prototyped AICTE approval tracking and audit-ready deposit management for SIH 2026.",
       "category": "Digital governance",
       "tag": "Smart India Hackathon",
       "icon": "building",
@@ -197,6 +204,7 @@ const portfolio = {
     {
       "id": "amazon",
       "name": "Amazon ML Challenge 2026",
+      "impact": "Raised the business-matching leaderboard score from 0.587 to 0.98+.",
       "category": "Machine learning",
       "tag": "Business Entity Resolution",
       "icon": "merge",
@@ -218,6 +226,7 @@ const portfolio = {
     {
       "id": "superr",
       "name": "SupeRR Selector Season 2",
+      "impact": "Ranked T20 performers under pressure using ball-by-ball data from 867 matches.",
       "category": "Sports analytics",
       "tag": "Rajasthan Royals Hackathon",
       "icon": "ball",
@@ -236,6 +245,7 @@ const portfolio = {
     {
       "id": "genesis",
       "name": "Genesis'26 Portal",
+      "impact": "Ran live scoring, reviews and assessments for a hackathon and an ideathon.",
       "category": "Event platform",
       "tag": "The control room for a 20-hour Hackathon and a 24-hour Ideathon",
       "icon": "portal",
@@ -265,6 +275,7 @@ const portfolio = {
     {
       "id": "ideathon-directory",
       "name": "Ideathon Directory",
+      "impact": "Gave 928 participants a self-service way to check results for 232 teams.",
       "category": "Event platform",
       "tag": "Find any of 232 teams in a second",
       "icon": "users",
@@ -291,6 +302,7 @@ const portfolio = {
     {
       "id": "gyan",
       "name": "GYAN — Amrita Innovation Repository",
+      "impact": "Mapped 225 Amrita ideas, innovations and startups across readiness levels and themes.",
       "category": "Innovation platform",
       "tag": "Amrita IIC Coimbatore",
       "icon": "compass",
@@ -312,6 +324,7 @@ const portfolio = {
     {
       "id": "iic-website",
       "name": "IIC Amrita Website",
+      "impact": "Developing Amrita IIC's official hub for campus innovation events and support.",
       "category": "Web platform",
       "tag": "IIC 9.0 · Amrita Coimbatore",
       "status": "Under construction",
@@ -333,6 +346,7 @@ const portfolio = {
     {
       "id": "rice",
       "name": "RICE",
+      "impact": "Connects papers, patents and people to surface research collaborators across institutions.",
       "category": "Research intelligence",
       "tag": "Knowledge graphs",
       "icon": "book",
@@ -348,6 +362,7 @@ const portfolio = {
     {
       "id": "stylix",
       "name": "Stylix",
+      "impact": "Plans outfits and laundry around a user's wardrobe, calendar and weather.",
       "category": "Agentic AI",
       "tag": "AI-Powered Wardrobe Assistant",
       "icon": "shirt",
@@ -368,6 +383,7 @@ const portfolio = {
     {
       "id": "measure-ar",
       "name": "Measure AR",
+      "impact": "Measures box dimensions and volume on Android entirely on-device.",
       "category": "Augmented reality",
       "tag": "Android",
       "icon": "box",
@@ -382,6 +398,7 @@ const portfolio = {
     {
       "id": "gaussian-crf",
       "name": "Accuracy or Appearance? — Gaussian CRF",
+      "impact": "Produced 52% smoother surfaces on 13 scenes at a 2.4% relative depth-accuracy cost.",
       "category": "Computer vision",
       "tag": "A Gaussian CRF for refining feed-forward 3-D reconstruction",
       "icon": "cloud",
@@ -406,6 +423,7 @@ const portfolio = {
     {
       "id": "lora",
       "name": "LoRa Sensor Network",
+      "impact": "Built a university-recognized sensor network with long-range, low-power radio links.",
       "category": "Networks",
       "tag": "Long-range, low-power sensors talking across campus",
       "icon": "radio",
@@ -425,6 +443,7 @@ const portfolio = {
     {
       "id": "canteen",
       "name": "Canteen Tracker",
+      "impact": "Building a cross-platform app for ordering ahead and following canteen orders live.",
       "category": "Mobile",
       "tag": "Order ahead, skip the queue",
       "status": "In progress",
