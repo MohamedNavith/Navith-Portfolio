@@ -744,8 +744,9 @@ footer { background-image: linear-gradient(95deg, #0a0c0af5, #10291c59), radial-
   [data-path] .projects, .recruiter-credentials { grid-template-columns: 1fr; }
   [data-path=recruiter] .projects .project > summary { min-height: 107px; }
   #recruiter-overview .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .numbers p:last-child { display: flex; align-items: center; gap: 12px; grid-column: 1 / -1; }
-  .numbers { padding-block: 28px; }
+  .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 28px; }
+  .numbers b, #recruiter-overview .numbers b { font-size: clamp(1.5rem, 5.7vw, 2rem); }
+  .numbers p:last-child { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 12px; grid-column: 1 / -1; }
   .heading { gap: 9px; align-items: baseline; }
   .path-map { width: min(24vw, 114px); }
 }
