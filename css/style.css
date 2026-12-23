@@ -600,7 +600,6 @@ h1 .surname { color: #dfc47c; }
 .identity { color: #eadcbf; }
 .slashes { width: 34px; height: 1px; background: var(--accent-a); transform: none; }
 .light { background: radial-gradient(ellipse at 72% 48%, #003a2f, transparent 58%); }
-.model img { filter: saturate(.64) sepia(.08); }
 .trails { height: 1px; width: 66%; top: 51%; right: -14%; rotate: -22deg; opacity: .44; background: linear-gradient(90deg, transparent, #c9a227); }
 .flare { height: 1px; top: 69%; right: -25%; rotate: -22deg; opacity: .3; background: linear-gradient(90deg, transparent, #c9a227); }
 .autograph { opacity: .72; }
